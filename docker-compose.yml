@@ -1,0 +1,25 @@
+services:
+  postgres:
+    container_name: postgres_go
+    image: postgres:16.4
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: my_pass
+      PGDATA: /data/postgres
+    volumes:
+      - ./postgres-data:/data/postgres
+    ports:
+      - "5432:5432"
+
+  app:
+    build:
+    container_name: go_adv_demo_app
+    environment:
+      - DSN=postgres://postgres:my_pass@postgres:5432/go_adv_demo?sslmode=disable
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgres
+    volumes:
+      - ./app:/app
+      - ./migrations:/app/migrations
